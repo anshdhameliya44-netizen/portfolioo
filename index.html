@@ -3,32 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ANSH DHAMELIYA — Playable Creative &amp; Automation Portfolio</title>
+  <title>Ansh Dhameliya — Automation Engineer, Web Developer &amp; Product Designer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #050507;
-      --bg-2: #0B0C10;
-      --card: rgba(18, 20, 28, 0.78);
-      --card-solid: #11131B;
-      --border: rgba(255, 255, 255, 0.1);
-      --border-strong: rgba(255, 255, 255, 0.22);
+      --bg: #090A0F;
+      --bg-elevated: #11131B;
+      --surface: #151822;
+      --surface-hover: #1B1F2C;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.18);
 
-      --text: #F7F8FA;
-      --text-2: #A1A6B8;
-      --text-3: #686E82;
+      --text: #F4F5F7;
+      --text-2: #A0A6B8;
+      --text-3: #6C7388;
 
       --accent: #3B82F6;
-      --accent-2: #8B5CF6;
-      --accent-ink: #FFFFFF;
-      --accent-glow: rgba(59, 130, 246, 0.35);
+      --accent-soft: rgba(59, 130, 246, 0.12);
+      --accent-border: rgba(59, 130, 246, 0.32);
+      --green: #10B981;
+      --green-soft: rgba(16, 185, 129, 0.12);
 
-      --mint: #10B981;
-      --radius-xl: 24px;
       --radius-lg: 16px;
-      --pill: 999px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
     }
 
     * {
@@ -46,60 +46,34 @@
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg);
+      background-color: var(--bg);
       color: var(--text);
-      line-height: 1.55;
-      overflow-x: hidden;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
-    .font-display { font-family: 'Plus Jakarta Sans', sans-serif; }
     .font-mono { font-family: 'JetBrains Mono', monospace; }
 
-    /* Interactive Particle Background */
-    #bgCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.55;
-    }
-
-    .top-glow {
-      position: fixed;
-      top: -220px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: min(980px, 130vw);
-      height: 500px;
-      background: radial-gradient(circle, var(--accent-glow) 0%, transparent 65%);
-      filter: blur(80px);
-      pointer-events: none;
-      z-index: 0;
-      transition: background 0.35s ease;
-    }
-
-    /* Sticky Navbar */
+    /* Sticky Top Navigation */
     .navbar {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(5, 5, 7, 0.78);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      background: rgba(9, 10, 15, 0.84);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
     }
 
     .nav-inner {
-      max-width: 1180px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 12px 18px;
+      padding: 13px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 16px;
     }
 
     .brand {
@@ -108,30 +82,34 @@
       gap: 10px;
       text-decoration: none;
       color: var(--text);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 800;
-      font-size: 14px;
-      letter-spacing: 0.04em;
+      font-weight: 700;
+      font-size: 14.5px;
+      letter-spacing: 0.02em;
       white-space: nowrap;
     }
 
-    .brand-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 14px var(--accent);
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--text);
+      color: var(--bg);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 26px;
     }
 
     .nav-links a {
-      color: var(--text-2);
       text-decoration: none;
+      color: var(--text-2);
       font-size: 13.5px;
       font-weight: 500;
       transition: color 0.15s ease;
@@ -145,56 +123,38 @@
       gap: 8px;
     }
 
-    .sound-btn {
-      min-height: 36px;
-      padding: 0 12px;
-      border-radius: var(--pill);
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text-2);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .sound-btn.on {
-      border-color: var(--accent);
-      color: var(--text);
-    }
-
-    .menu-btn {
+    .menu-toggle {
       display: none;
       width: 38px;
       height: 38px;
-      border-radius: 10px;
+      border-radius: var(--radius-sm);
       border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.05);
+      background: var(--surface);
       color: var(--text);
       align-items: center;
       justify-content: center;
       cursor: pointer;
     }
 
-    .mobile-menu {
+    .mobile-drawer {
       display: none;
       flex-direction: column;
       gap: 6px;
-      padding: 12px 18px 18px;
+      padding: 12px 20px 18px;
       border-top: 1px solid var(--border);
-      background: rgba(9, 10, 14, 0.97);
+      background: var(--bg-elevated);
     }
 
-    .mobile-menu.open { display: flex; }
+    .mobile-drawer.open { display: flex; }
 
-    .mobile-menu a {
+    .mobile-drawer a {
       text-decoration: none;
       color: var(--text);
-      font-weight: 600;
       font-size: 15px;
-      padding: 11px 14px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.04);
+      font-weight: 500;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.03);
     }
 
     /* Buttons */
@@ -203,188 +163,161 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      min-height: 46px;
-      padding: 0 22px;
-      border-radius: var(--pill);
+      min-height: 44px;
+      padding: 0 20px;
+      border-radius: var(--radius-sm);
       font-family: inherit;
       font-size: 14px;
-      font-weight: 700;
+      font-weight: 600;
       text-decoration: none;
-      border: none;
+      border: 1px solid transparent;
       cursor: pointer;
-      transition: transform 0.16s ease, filter 0.16s ease, background 0.16s ease;
+      transition: all 0.15s ease;
       white-space: nowrap;
     }
 
-    .btn-sm { min-height: 36px; padding: 0 14px; font-size: 12.5px; }
+    .btn-sm { min-height: 36px; padding: 0 14px; font-size: 13px; }
 
-    .btn-accent {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: var(--accent-ink);
-      box-shadow: 0 8px 26px var(--accent-glow);
+    .btn-primary {
+      background: #FFFFFF;
+      color: #090A0F;
     }
 
-    .btn-accent:hover { transform: translateY(-1px); filter: brightness(1.08); }
+    .btn-primary:hover { background: #E5E7EB; }
 
-    .btn-glass {
-      background: rgba(255, 255, 255, 0.06);
+    .btn-outline {
+      background: transparent;
       color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-glass:hover {
-      background: rgba(255, 255, 255, 0.12);
       border-color: var(--border-strong);
     }
 
-    /* Main Layout */
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    /* Container */
     .container {
-      position: relative;
-      z-index: 2;
-      max-width: 1180px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 0 18px;
+      padding: 0 20px;
     }
 
-    section { scroll-margin-top: 74px; }
+    section { scroll-margin-top: 76px; }
 
-    /* 1. PURE TYPOGRAPHY MONUMENTAL HERO (NO PICTURE SLOT) */
+    /* 1. EXECUTIVE HERO (NO PICTURE) */
     .hero {
-      padding: 64px 0 56px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+      padding: 68px 0 56px;
+      border-bottom: 1px solid var(--border);
     }
 
-    .live-badge {
+    .availability-tag {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 14px;
-      border-radius: var(--pill);
-      background: rgba(16, 185, 129, 0.1);
-      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      border: 1px solid rgba(16, 185, 129, 0.28);
       color: #6EE7B7;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 600;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
-    .pulse {
+    .dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--mint);
-      box-shadow: 0 0 10px var(--mint);
-      animation: pulse 1.7s infinite;
+      background: var(--green);
     }
 
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(1.35); }
-    }
-
-    .giant-name {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(46px, 9.5vw, 104px);
+    .hero-name {
+      font-size: clamp(42px, 7.8vw, 82px);
       font-weight: 800;
-      line-height: 0.94;
-      letter-spacing: -0.045em;
-      text-transform: uppercase;
-      background: linear-gradient(180deg, #FFFFFF 25%, #9AA4BF 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 18px;
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+      color: #FFFFFF;
+      margin-bottom: 16px;
       word-break: break-word;
     }
 
-    .giant-name span {
-      display: block;
-      background: linear-gradient(135deg, #FFFFFF 0%, var(--accent) 55%, var(--accent-2) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero-roles {
-      font-size: clamp(15px, 2.2vw, 20px);
+    .hero-role {
+      font-size: clamp(18px, 2.5vw, 24px);
       font-weight: 600;
-      color: var(--text);
-      max-width: 760px;
-      margin-bottom: 14px;
+      color: #93C5FD;
+      margin-bottom: 16px;
+      line-height: 1.35;
     }
 
-    .hero-sub {
-      font-size: 15.5px;
+    .hero-summary {
+      font-size: 16px;
       color: var(--text-2);
-      max-width: 580px;
-      margin-bottom: 26px;
+      max-width: 700px;
+      margin-bottom: 28px;
     }
 
-    /* Live Theme Switcher Bar right in Hero */
-    .theme-dock {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      justify-content: center;
-      padding: 7px 14px;
-      border-radius: var(--pill);
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      margin-bottom: 26px;
-    }
-
-    .theme-dock span {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      color: var(--text-2);
-      margin-right: 4px;
-    }
-
-    .swatch {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      border: 2px solid rgba(255, 255, 255, 0.25);
-      cursor: pointer;
-      transition: transform 0.15s ease;
-    }
-
-    .swatch:hover, .swatch.active {
-      transform: scale(1.18);
-      border-color: #FFFFFF;
-    }
-
-    .hero-ctas {
+    .hero-actions {
       display: flex;
+      align-items: center;
       gap: 12px;
       flex-wrap: wrap;
-      justify-content: center;
+      margin-bottom: 40px;
+    }
+
+    .exec-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .metric-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+    }
+
+    .metric-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .metric-lbl {
+      font-size: 12.5px;
+      color: var(--text-3);
     }
 
     /* Section Headings */
-    .sec-pad { padding: 48px 0; }
+    .sec-pad { padding: 56px 0; border-bottom: 1px solid var(--border); }
 
-    .sec-head { margin-bottom: 24px; }
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
 
-    .sec-kicker {
+    .sec-eyebrow {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      color: #60A5FA;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       margin-bottom: 6px;
     }
 
     .sec-title {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(26px, 4vw, 38px);
-      font-weight: 800;
+      font-size: clamp(24px, 3.6vw, 34px);
+      font-weight: 700;
       letter-spacing: -0.025em;
-      line-height: 1.12;
+      line-height: 1.15;
     }
 
     .sec-desc {
@@ -394,278 +327,313 @@
       max-width: 600px;
     }
 
-    /* 2. PLAYABLE ARCADE PORTFOLIO SECTION */
-    .game-shell {
-      background: var(--card-solid);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-xl);
-      padding: 22px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-    }
-
-    .game-hud {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-
-    .hud-stats {
-      display: flex;
-      gap: 16px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 13px;
-    }
-
-    .hud-stats strong { color: var(--accent); }
-
-    .canvas-wrap {
-      position: relative;
-      width: 100%;
-      max-width: 760px;
-      margin: 0 auto;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1.5px solid var(--border-strong);
-      background: #06070B;
-    }
-
-    #arcadeCanvas {
-      display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 16 / 9;
-      touch-action: none; /* Prevents page scroll while dragging finger to play on phone */
-      cursor: crosshair;
-    }
-
-    .game-overlay {
-      position: absolute;
-      inset: 0;
-      background: rgba(5, 6, 10, 0.8);
-      backdrop-filter: blur(4px);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 20px;
-      gap: 12px;
-    }
-
-    .game-overlay.hidden { display: none; }
-
-    .mobile-pad {
-      display: none;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      max-width: 760px;
-      margin: 12px auto 0;
-    }
-
-    .pad-btn {
-      min-height: 48px;
-      border-radius: 12px;
-      border: 1px solid var(--border-strong);
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text);
-      font-size: 16px;
-      font-weight: 700;
-      user-select: none;
-      touch-action: manipulation;
-    }
-
-    .pad-btn:active {
-      background: var(--accent);
-      color: var(--accent-ink);
-    }
-
-    .unlocked-strip {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 14px;
-    }
-
-    .skill-unlock {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 5px 11px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      color: var(--text-3);
-      background: rgba(255, 255, 255, 0.02);
-      transition: all 0.25s ease;
-    }
-
-    .skill-unlock.got {
-      border-color: var(--mint);
-      color: #6EE7B7;
-      background: rgba(16, 185, 129, 0.14);
-    }
-
-    /* 3. WORKING TOOLS STUDIO (N8N + COPYWRITER) */
-    .tools-grid {
+    /* 2. CORE COMPETENCIES (5 ENTERPRISE PILLARS) */
+    .comp-grid {
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 18px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
     }
 
-    .tool-card {
-      background: var(--card);
+    .comp-card {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-xl);
+      border-radius: var(--radius-lg);
       padding: 24px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
-      min-width: 0;
+      gap: 12px;
     }
 
-    .node-toggles {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
+    .comp-card.wide {
+      grid-column: span 2;
     }
 
-    .node-toggle {
+    .comp-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: 11px 13px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.03);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .comp-card h3 {
+      font-size: 18px;
+      font-weight: 700;
       color: var(--text);
+    }
+
+    .comp-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: #93C5FD;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+
+    .comp-card p {
+      font-size: 14px;
+      color: var(--text-2);
+    }
+
+    .comp-bullets {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .comp-bullets li {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--text-2);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    /* 3. CASE STUDIES (STAR FORMAT) */
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .filter-btn {
+      flex-shrink: 0;
+      min-height: 36px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-2);
+      font-family: inherit;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
     }
 
-    .node-toggle.active {
-      border-color: var(--accent);
-      background: rgba(59, 130, 246, 0.1);
+    .filter-btn.active {
+      background: #FFFFFF;
+      color: #090A0F;
+      border-color: #FFFFFF;
     }
 
-    .n8n-console {
-      background: #06070A;
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .case-card {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11.5px;
-      color: #B4BCD0;
-      line-height: 1.65;
-      min-height: 120px;
-      overflow-x: auto;
-    }
-
-    .niche-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .niche-pill {
-      padding: 7px 13px;
-      border-radius: var(--pill);
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--text-2);
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .niche-pill.active {
-      background: var(--accent);
-      color: var(--accent-ink);
-      border-color: var(--accent);
-    }
-
-    .copy-output {
-      background: #06070A;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-      flex: 1;
+      border-radius: var(--radius-lg);
+      padding: 24px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .case-card:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+    }
+
+    .case-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: #93C5FD;
+    }
+
+    .case-card h3 {
+      font-size: 19px;
+      font-weight: 700;
+      margin: 8px 0 8px;
+      line-height: 1.3;
+    }
+
+    .case-card p {
+      font-size: 14px;
+      color: var(--text-2);
+    }
+
+    .case-impact {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .case-impact strong { color: #6EE7B7; }
+
+    .case-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-2);
+    }
+
+    /* 4. TECHNICAL STACK & TOOLING TABLE */
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow-x: auto;
+    }
+
+    .stack-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+    }
+
+    .stack-table th, .stack-table td {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      font-size: 13.5px;
+    }
+
+    .stack-table th {
+      background: var(--bg-elevated);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-3);
+    }
+
+    .stack-table tr:last-child td { border-bottom: none; }
+
+    /* 5. HIRING & CONTACT */
+    .hire-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+    }
+
+    .hire-details {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .role-fit-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--text-2);
+    }
+
+    .role-fit-list li::before {
+      content: "→ ";
+      color: #60A5FA;
+      font-weight: 700;
+    }
+
+    .form {
+      display: flex;
+      flex-direction: column;
       gap: 12px;
     }
 
-    /* 4. FIVE SKILLS BENTO */
-    .skills-grid {
+    .field-row {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
     }
 
-    .skill-card {
-      background: var(--card);
+    .input, .select, .textarea {
+      width: 100%;
+      background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 22px;
-      transition: transform 0.18s ease, border-color 0.18s ease;
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14.5px;
+      outline: none;
     }
 
-    .skill-card:hover {
-      transform: translateY(-2px);
+    .input:focus, .select:focus, .textarea:focus {
       border-color: var(--accent);
     }
 
-    .skill-card .tag {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--accent);
-      margin-bottom: 8px;
+    .textarea {
+      min-height: 100px;
+      resize: vertical;
     }
 
-    .skill-card h3 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 18px;
-      font-weight: 700;
-      margin-bottom: 6px;
+    /* Case Detail Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 200;
     }
 
-    .skill-card p {
+    .modal-bg.open { display: flex; }
+
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      max-width: 600px;
+      width: 100%;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-section {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
       font-size: 13.5px;
       color: var(--text-2);
     }
 
-    /* 5. CONTACT */
-    .contact-shell {
-      background: var(--card-solid);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-xl);
-      padding: 32px;
-      display: grid;
-      grid-template-columns: 1fr 1.1fr;
-      gap: 24px;
-      margin-bottom: 64px;
+    .modal-section strong {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      color: #93C5FD;
+      margin-bottom: 4px;
     }
-
-    .input, .textarea {
-      width: 100%;
-      background: #06070A;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 13px 14px;
-      color: var(--text);
-      font-family: inherit;
-      font-size: 15px;
-      outline: none;
-    }
-
-    .input:focus, .textarea:focus { border-color: var(--accent); }
-    .textarea { min-height: 98px; resize: vertical; }
 
     .toast {
       position: fixed;
@@ -673,296 +641,349 @@
       left: 50%;
       transform: translateX(-50%);
       background: #FFFFFF;
-      color: #050507;
-      font-weight: 700;
+      color: #090A0F;
       font-size: 13px;
+      font-weight: 600;
       padding: 10px 18px;
-      border-radius: var(--pill);
+      border-radius: 999px;
       display: none;
       z-index: 300;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
     }
 
     footer {
-      position: relative;
-      z-index: 2;
-      border-top: 1px solid var(--border);
-      padding: 26px 18px;
+      padding: 28px 20px;
       text-align: center;
       font-size: 13px;
       color: var(--text-3);
     }
 
-    /* MOBILE & TABLET */
-    @media (max-width: 900px) {
-      .tools-grid,
-      .skills-grid,
-      .contact-shell {
-        grid-template-columns: 1fr;
-      }
+    /* Mobile & Tablet */
+    @media (max-width: 860px) {
+      .exec-metrics { grid-template-columns: repeat(2, 1fr); }
+      .comp-grid, .cases-grid, .hire-grid { grid-template-columns: 1fr; }
+      .comp-card.wide { grid-column: span 1; }
     }
 
     @media (max-width: 720px) {
-      .nav-links,
-      .nav-actions .btn-desktop {
-        display: none;
+      .nav-links, .nav-actions .btn-desktop { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .hero { padding: 42px 0 40px; }
+      .sec-pad { padding: 40px 0; }
+      .field-row { grid-template-columns: 1fr; }
+      .hero-actions .btn { width: 100%; }
+      .hire-grid { padding: 20px; }
+    }
+
+    /* Clean Print / PDF Resume Export */
+    @media print {
+      body { background: #FFFFFF; color: #111111; }
+      .navbar, .hero-actions, .filter-row, .form, .menu-toggle, #btnCopyMail, .modal-bg, .toast { display: none !important; }
+      .sec-pad, .hero { padding: 20px 0; border-color: #DDDDDD; }
+      .hero-name, .sec-title, h3, .metric-val { color: #000000 !important; }
+      .hero-role, .sec-eyebrow, .comp-tag, .case-meta { color: #1D4ED8 !important; }
+      .hero-summary, .sec-desc, p, td, li { color: #333333 !important; }
+      .metric-card, .comp-card, .case-card, .table-wrap, .hire-grid, .case-impact {
+        background: #FFFFFF !important;
+        border: 1px solid #CCCCCC !important;
       }
-      .menu-btn { display: inline-flex; }
-      .mobile-pad { display: grid; }
-      .hero { padding: 44px 0 36px; }
-      .hero-ctas { width: 100%; }
-      .hero-ctas .btn { width: 100%; }
-      .node-toggles { grid-template-columns: 1fr; }
-      .game-shell, .tool-card, .contact-shell { padding: 18px; }
     }
   </style>
 </head>
 <body>
-  <canvas id="bgCanvas"></canvas>
-  <div class="top-glow"></div>
 
-  <!-- NAVBAR -->
+  <!-- TOP NAVIGATION -->
   <header class="navbar">
     <div class="nav-inner">
       <a href="#top" class="brand">
-        <span class="brand-dot"></span>
+        <span class="brand-mark">AD</span>
         <span>ANSH DHAMELIYA</span>
       </a>
 
-      <nav class="nav-links" aria-label="Main">
-        <a href="#play">Play Portfolio</a>
-        <a href="#tools">Live Tools</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#competencies">Competencies</a>
+        <a href="#case-studies">Case Studies</a>
+        <a href="#stack">Tech Stack</a>
+        <a href="#hire">Hire / Contact</a>
       </nav>
 
       <div class="nav-actions">
-        <button type="button" class="sound-btn on" id="soundToggle">SFX: ON</button>
-        <a href="#contact" class="btn btn-accent btn-sm btn-desktop">Hire Me</a>
-        <button type="button" class="menu-btn" id="menuBtn" aria-label="Menu">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <button type="button" class="btn btn-outline btn-sm btn-desktop" id="btnPrintPdf">Save PDF</button>
+        <a href="#hire" class="btn btn-primary btn-sm btn-desktop">Hire Me</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open Navigation">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/>
           </svg>
         </button>
       </div>
     </div>
 
-    <div class="mobile-menu" id="mobileMenu">
-      <a href="#play">🎮 Play Portfolio Game</a>
-      <a href="#tools">⚡ Live n8n &amp; Copy Tools</a>
-      <a href="#skills">🛠 Five Core Skills</a>
-      <a href="#contact" style="background:var(--accent); color:var(--accent-ink); text-align:center;">Hire Me</a>
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#competencies">Core Competencies</a>
+      <a href="#case-studies">Case Studies</a>
+      <a href="#stack">Technical Stack</a>
+      <a href="#hire">Hire / Contact</a>
+      <button type="button" class="btn btn-outline btn-sm" id="btnPrintPdfMobile" style="margin-top:4px;">Save as PDF</button>
     </div>
   </header>
 
   <main class="container" id="top">
 
-    <!-- 1. HERO (MASSIVE NAME, ZERO PHOTO SPACE) -->
+    <!-- 1. EXECUTIVE HERO (PURE TYPOGRAPHY, NO PHOTO) -->
     <section class="hero">
-      <div class="live-badge">
-        <span class="pulse"></span>
-        <span>AVAILABLE FOR PROJECTS • INTERACTIVE EDITION</span>
+      <div class="availability-tag">
+        <span class="dot"></span>
+        <span>Open for Full-Time, Internships &amp; Enterprise Contract Roles</span>
       </div>
 
-      <h1 class="giant-name">
-        ANSH
-        <span>DHAMELIYA</span>
-      </h1>
+      <h1 class="hero-name">ANSH DHAMELIYA</h1>
 
-      <div class="hero-roles">
-        n8n Workflow Automation • Web Designer • Web Developer • Copywriter • Graphics Designer
+      <div class="hero-role">
+        n8n Workflow Automation • Web Development • UI/Web Design • Copywriting • Graphics Design
       </div>
 
-      <p class="hero-sub">
-        Don't just read a boring resume. Play the mini-game below, test a live n8n pipeline, switch site themes in real time, and generate conversion copy on the spot.
+      <p class="hero-summary">
+        Multi-disciplinary builder combining workflow automation engineering, responsive front-end development, UI design systems, technical copywriting, and visual design to ship measurable business outcomes with lean execution.
       </p>
 
-      <div class="theme-dock" aria-label="Live Theme Switcher">
-        <span>LIVE THEME:</span>
-        <button type="button" class="swatch active" data-theme="cobalt" style="background:#3B82F6;" title="Cobalt Blue"></button>
-        <button type="button" class="swatch" data-theme="lime" style="background:#84CC16;" title="Acid Lime"></button>
-        <button type="button" class="swatch" data-theme="crimson" style="background:#EF4444;" title="Crimson Pro"></button>
-        <button type="button" class="swatch" data-theme="violet" style="background:#8B5CF6;" title="Royal Violet"></button>
+      <div class="hero-actions">
+        <a href="#hire" class="btn btn-primary">Schedule Interview / Hire</a>
+        <a href="#case-studies" class="btn btn-outline">View Case Studies</a>
+        <button type="button" class="btn btn-outline" id="btnCopyEmailHero">Copy Email</button>
       </div>
 
-      <div class="hero-ctas">
-        <a href="#play" class="btn btn-accent">🎮 Play Portfolio Game</a>
-        <a href="#tools" class="btn btn-glass">⚡ Try Live Tools</a>
-        <a href="#contact" class="btn btn-glass">Start a Project</a>
-      </div>
-    </section>
-
-    <!-- 2. PLAYABLE ARCADE GAME -->
-    <section id="play" class="sec-pad">
-      <div class="sec-head">
-        <div class="sec-kicker">// 01. Playable Portfolio</div>
-        <h2 class="sec-title">Smash the Manual Bottlenecks.</h2>
-        <p class="sec-desc">Break every block to unlock all 5 skills. Move with Mouse / Arrow Keys on PC, or drag your finger / tap buttons on Phone.</p>
-      </div>
-
-      <div class="game-shell">
-        <div class="game-hud">
-          <div class="hud-stats">
-            <span>SCORE: <strong id="gScore">0</strong></span>
-            <span>BEST: <strong id="gBest">0</strong></span>
-            <span>LIVES: <strong id="gLives">3</strong></span>
-          </div>
-          <button type="button" class="btn btn-glass btn-sm" id="restartGameBtn">↻ Restart</button>
+      <div class="exec-metrics">
+        <div class="metric-card">
+          <div class="metric-val">n8n + APIs</div>
+          <div class="metric-lbl">Workflow &amp; AI Automation</div>
         </div>
-
-        <div class="canvas-wrap">
-          <canvas id="arcadeCanvas" width="760" height="420"></canvas>
-          <div class="game-overlay" id="gameOverlay">
-            <div class="font-mono" style="font-size:12px; color:var(--accent); font-weight:700;">INTERACTIVE SKILL BREAKER</div>
-            <h3 id="overlayTitle" class="font-display" style="font-size:26px;">Ready to Play?</h3>
-            <p id="overlayDesc" style="font-size:13.5px; color:var(--text-2); max-width:380px;">
-              Use Mouse, A/D / Arrow keys on PC—or drag your finger right on the screen on Phone.
-            </p>
-            <button type="button" class="btn btn-accent" id="startGameBtn">▶ Start Game</button>
-          </div>
+        <div class="metric-card">
+          <div class="metric-val">HTML / CSS / JS</div>
+          <div class="metric-lbl">Responsive Web Engineering</div>
         </div>
-
-        <!-- Touch Arcade Buttons for Phone -->
-        <div class="mobile-pad">
-          <button type="button" class="pad-btn" id="padLeft">&larr; Left</button>
-          <button type="button" class="pad-btn" id="padRight">Right &rarr;</button>
+        <div class="metric-card">
+          <div class="metric-val">UI &amp; Graphics</div>
+          <div class="metric-lbl">Design Systems &amp; Brand Assets</div>
         </div>
-
-        <div class="unlocked-strip" id="unlockedStrip">
-          <span class="skill-unlock" data-skill="n8n">n8n Automation</span>
-          <span class="skill-unlock" data-skill="Design">Web Design</span>
-          <span class="skill-unlock" data-skill="Dev">Web Dev</span>
-          <span class="skill-unlock" data-skill="Copy">Copywriting</span>
-          <span class="skill-unlock" data-skill="Graphics">Graphics Design</span>
+        <div class="metric-card">
+          <div class="metric-val">Conversion Copy</div>
+          <div class="metric-lbl">Product &amp; Growth Messaging</div>
         </div>
       </div>
     </section>
 
-    <!-- 3. WORKING INTERACTIVE TOOLS -->
-    <section id="tools" class="sec-pad">
+    <!-- 2. CORE COMPETENCIES -->
+    <section id="competencies" class="sec-pad">
       <div class="sec-head">
-        <div class="sec-kicker">// 02. Working Sandbox</div>
-        <h2 class="sec-title">Test My Workflow &amp; Copy Engine Live.</h2>
+        <div>
+          <div class="sec-eyebrow">01 // Core Capabilities</div>
+          <h2 class="sec-title">How I Create Value for Engineering &amp; Growth Teams</h2>
+          <p class="sec-desc">End-to-end execution across operations automation, web interfaces, and brand communication.</p>
+        </div>
       </div>
 
-      <div class="tools-grid">
-        <!-- Working Tool A: n8n Node Configurator & Runner -->
-        <div class="tool-card">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
-            <div>
-              <h3 style="font-size:18px; font-weight:700;">n8n Pipeline Configurator</h3>
-              <p style="font-size:13px; color:var(--text-2);">Toggle modules on/off and run a simulated JSON execution.</p>
-            </div>
-            <button type="button" class="btn btn-accent btn-sm" id="runN8nBtn">▶ Execute</button>
+      <div class="comp-grid">
+        <article class="comp-card wide">
+          <div class="comp-top">
+            <h3>n8n Workflow Automation &amp; Internal Tooling</h3>
+            <span class="comp-tag">Automation Engineering</span>
           </div>
+          <p>
+            Architecting fault-tolerant n8n workflows that connect webhooks, REST APIs, LLM nodes, CRMs, and internal databases—eliminating repetitive operational bottlenecks and reducing response latency from hours to seconds.
+          </p>
+          <ul class="comp-bullets">
+            <li>Webhook Triggers</li>
+            <li>REST &amp; JSON Pipelines</li>
+            <li>OpenAI / LLM Routing</li>
+            <li>CRM &amp; Notion Sync</li>
+            <li>Automated Alerts &amp; Reporting</li>
+          </ul>
+        </article>
 
-          <div class="node-toggles" id="nodeToggles">
-            <button type="button" class="node-toggle active" data-node="webhook"><span>Webhook Trigger</span><span>ON</span></button>
-            <button type="button" class="node-toggle active" data-node="ai"><span>AI Intent Scorer</span><span>ON</span></button>
-            <button type="button" class="node-toggle active" data-node="crm"><span>Notion + Sheets</span><span>ON</span></button>
-            <button type="button" class="node-toggle active" data-node="alert"><span>Email + WhatsApp</span><span>ON</span></button>
+        <article class="comp-card">
+          <div class="comp-top">
+            <h3>Web Development</h3>
+            <span class="comp-tag">Front-End Engineering</span>
           </div>
+          <p>
+            Writing clean, semantic HTML5, modern CSS Grid/Flexbox, and modular JavaScript to deliver fast-loading, mobile-responsive web applications with zero unnecessary bloat.
+          </p>
+          <ul class="comp-bullets">
+            <li>Semantic HTML5</li>
+            <li>Responsive CSS</li>
+            <li>Vanilla JS (ES6+)</li>
+            <li>Cross-Browser QA</li>
+          </ul>
+        </article>
 
-          <div class="n8n-console" id="n8nConsole">
-            { "status": "ready", "active_nodes": 4, "hint": "Click ▶ Execute to run pipeline" }
+        <article class="comp-card">
+          <div class="comp-top">
+            <h3>Web &amp; UI Design</h3>
+            <span class="comp-tag">Product Design</span>
           </div>
+          <p>
+            Designing structured, high-clarity interfaces and design systems focused on visual hierarchy, accessibility, and seamless adaptation across mobile and desktop viewports.
+          </p>
+          <ul class="comp-bullets">
+            <li>UI Systems</li>
+            <li>Wireframing</li>
+            <li>Figma</li>
+            <li>Mobile-First UX</li>
+          </ul>
+        </article>
+
+        <article class="comp-card">
+          <div class="comp-top">
+            <h3>Copywriting</h3>
+            <span class="comp-tag">Growth &amp; Product Copy</span>
+          </div>
+          <p>
+            Crafting clear value propositions, landing page messaging, UX microcopy, and outbound email sequences that communicate complex products simply and drive conversions.
+          </p>
+          <ul class="comp-bullets">
+            <li>Value Positioning</li>
+            <li>Landing Copy</li>
+            <li>Email Sequences</li>
+            <li>UX Microcopy</li>
+          </ul>
+        </article>
+
+        <article class="comp-card">
+          <div class="comp-top">
+            <h3>Graphics Design</h3>
+            <span class="comp-tag">Visual Identity</span>
+          </div>
+          <p>
+            Producing cohesive brand assets, campaign creatives, social media visuals, and presentation graphics aligned with product typography and color systems.
+          </p>
+          <ul class="comp-bullets">
+            <li>Brand Kits</li>
+            <li>Ad Creatives</li>
+            <li>Thumbnails &amp; Carousels</li>
+            <li>Deck Visuals</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. CASE STUDIES -->
+    <section id="case-studies" class="sec-pad">
+      <div class="sec-head">
+        <div>
+          <div class="sec-eyebrow">02 // Selected Case Studies</div>
+          <h2 class="sec-title">Architecture, Execution &amp; Measurable Outcomes</h2>
+          <p class="sec-desc">Click any case study to inspect the full technical breakdown.</p>
         </div>
 
-        <!-- Working Tool B: Live Copywriting Hook Generator -->
-        <div class="tool-card">
+        <div class="filter-row" id="caseFilters">
+          <button type="button" class="filter-btn active" data-filter="All">All</button>
+          <button type="button" class="filter-btn" data-filter="Automation">n8n Automation</button>
+          <button type="button" class="filter-btn" data-filter="Engineering">Web &amp; UI</button>
+          <button type="button" class="filter-btn" data-filter="Growth">Copy &amp; Graphics</button>
+        </div>
+      </div>
+
+      <div class="cases-grid" id="casesGrid"></div>
+    </section>
+
+    <!-- 4. TECHNICAL STACK MATRIX -->
+    <section id="stack" class="sec-pad">
+      <div class="sec-head">
+        <div>
+          <div class="sec-eyebrow">03 // Technical &amp; Creative Stack</div>
+          <h2 class="sec-title">Tools &amp; Production Readiness</h2>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="stack-table">
+          <thead>
+            <tr>
+              <th>Domain</th>
+              <th>Primary Tools &amp; Technologies</th>
+              <th>Production Output</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Workflow Automation</strong></td>
+              <td class="font-mono" style="font-size:12.5px;">n8n, Webhooks, REST APIs, JSON, OpenAI API, Google Workspace, Notion</td>
+              <td>Lead routing, AI classification, automated CRM &amp; notification pipelines</td>
+            </tr>
+            <tr>
+              <td><strong>Web Engineering</strong></td>
+              <td class="font-mono" style="font-size:12.5px;">HTML5, CSS3 (Grid/Flexbox), JavaScript (ES6+), DOM APIs, Git/GitHub</td>
+              <td>Responsive multi-device web apps, fast static sites, interactive tooling</td>
+            </tr>
+            <tr>
+              <td><strong>UI / Web Design</strong></td>
+              <td class="font-mono" style="font-size:12.5px;">Figma, Component Systems, Typography Scales, Responsive Prototyping</td>
+              <td>High-clarity SaaS landing pages, executive dashboards, mobile layouts</td>
+            </tr>
+            <tr>
+              <td><strong>Copywriting</strong></td>
+              <td class="font-mono" style="font-size:12.5px;">Direct-Response Frameworks, Value Proposition Architecture, UX Copy</td>
+              <td>Hero messaging, product pages, onboarding &amp; outreach sequences</td>
+            </tr>
+            <tr>
+              <td><strong>Graphics Design</strong></td>
+              <td class="font-mono" style="font-size:12.5px;">Brand Systems, Social &amp; Campaign Templates, High-CTR Thumbnails</td>
+              <td>Cohesive visual assets, campaign banners, pitch deck visuals</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. HIRE & CONTACT -->
+    <section id="hire" class="sec-pad" style="border-bottom:none;">
+      <div class="sec-head">
+        <div>
+          <div class="sec-eyebrow">04 // Recruitment &amp; Inquiries</div>
+          <h2 class="sec-title">Hire Ansh Dhameliya</h2>
+          <p class="sec-desc">Available for engineering/automation internships, junior builder roles, and contract engagements.</p>
+        </div>
+      </div>
+
+      <div class="hire-grid">
+        <div class="hire-details">
           <div>
-            <h3 style="font-size:18px; font-weight:700;">Live Copy Hook Generator</h3>
-            <p style="font-size:13px; color:var(--text-2);">Select an industry to generate conversion-focused hero copy.</p>
+            <h3 style="font-size:18px; font-weight:700; margin-bottom:12px;">Best-Fit Team Roles</h3>
+            <ul class="role-fit-list">
+              <li>n8n &amp; AI Workflow Automation Specialist</li>
+              <li>Front-End Web Developer &amp; UI Designer</li>
+              <li>Growth Generalist (Landing Pages + Copy + Visuals)</li>
+              <li>Internal Operations &amp; No-Code / Low-Code Builder</li>
+            </ul>
           </div>
 
-          <div class="niche-row" id="nicheRow">
-            <button type="button" class="niche-pill active" data-niche="SaaS">SaaS</button>
-            <button type="button" class="niche-pill" data-niche="Agency">Agency</button>
-            <button type="button" class="niche-pill" data-niche="Creator">Creator</button>
-            <button type="button" class="niche-pill" data-niche="Ecom">E-Commerce</button>
-          </div>
-
-          <div class="copy-output">
-            <div>
-              <div class="font-mono" style="font-size:11px; color:var(--accent); margin-bottom:6px;" id="copyNicheTag">NICHE // SAAS</div>
-              <div id="copyHeadline" style="font-size:18px; font-weight:700; line-height:1.25; margin-bottom:8px;"></div>
-              <div id="copySub" style="font-size:13px; color:var(--text-2);"></div>
-            </div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="button" class="btn btn-glass btn-sm" id="nextHookBtn">↻ Generate Another</button>
-              <button type="button" class="btn btn-glass btn-sm" id="copyHookBtn">Copy Text</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. FIVE SKILLS -->
-    <section id="skills" class="sec-pad">
-      <div class="sec-head">
-        <div class="sec-kicker">// 03. Core Stack</div>
-        <h2 class="sec-title">Everything Needed to Launch &amp; Scale.</h2>
-      </div>
-
-      <div class="skills-grid">
-        <div class="skill-card">
-          <div class="tag">01 // AUTOMATION</div>
-          <h3>n8n Workflow Automation</h3>
-          <p>Webhooks, API orchestration, AI email &amp; WhatsApp bots, and CRM pipelines that save hours every day.</p>
-        </div>
-        <div class="skill-card">
-          <div class="tag">02 // UI/UX</div>
-          <h3>Web Designer</h3>
-          <p>Clean layouts, bold visual hierarchy, and sharp mobile-first design systems engineered for trust.</p>
-        </div>
-        <div class="skill-card">
-          <div class="tag">03 // CODE</div>
-          <h3>Web Developer</h3>
-          <p>Fast, interactive HTML/CSS/JavaScript websites with smooth responsiveness across phones and desktops.</p>
-        </div>
-        <div class="skill-card">
-          <div class="tag">04 // CONVERSION</div>
-          <h3>Copywriter</h3>
-          <p>Punchy headlines, landing page messaging, and email sequences that turn attention into action.</p>
-        </div>
-        <div class="skill-card">
-          <div class="tag">05 // VISUALS</div>
-          <h3>Graphics Designer</h3>
-          <p>Scroll-stopping thumbnails, carousels, social ads, and brand assets built with high-contrast precision.</p>
-        </div>
-        <div class="skill-card" style="border-color: var(--accent);">
-          <div class="tag">06 // EDGE</div>
-          <h3>Zero Handoff Friction</h3>
-          <p>Design, copy, code, graphics, and backend automation built together as one seamless product.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. CONTACT -->
-    <section id="contact" class="sec-pad">
-      <div class="contact-shell">
-        <div style="display:flex; flex-direction:column; justify-content:space-between; gap:18px;">
-          <div>
-            <div class="sec-kicker">// 04. Contact Ansh</div>
-            <h2 class="sec-title" style="margin-bottom:10px;">Let's Build Something Great.</h2>
-            <p style="font-size:14.5px; color:var(--text-2);">
-              Want a custom n8n automation, an interactive website, high-converting copy, or graphics? Reach out directly.
-            </p>
-          </div>
-          <div style="display:flex; flex-direction:column; gap:10px;">
+          <div style="display:flex; flex-direction:column; gap:10px; padding-top:16px; border-top:1px solid var(--border);">
+            <div style="font-size:13px; color:var(--text-3);">Direct Contact</div>
             <div class="font-mono" style="font-size:13.5px;">anshdhameliya44@gmail.com</div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="button" class="btn btn-glass btn-sm" id="copyEmailBtn">Copy Email</button>
-              <a href="https://github.com/anshdhameliya44-netizen" target="_blank" rel="noopener" class="btn btn-glass btn-sm">GitHub &nearr;</a>
+            <div class="font-mono" style="font-size:13px; color:var(--text-2);">github.com/anshdhameliya44-netizen</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
+              <button type="button" class="btn btn-outline btn-sm" id="btnCopyMail">Copy Email</button>
+              <a href="https://github.com/anshdhameliya44-netizen" target="_blank" rel="noopener" class="btn btn-outline btn-sm">GitHub Profile &nearr;</a>
             </div>
           </div>
         </div>
 
-        <form id="contactForm" style="display:flex; flex-direction:column; gap:12px;">
-          <input type="text" class="input" id="cName" placeholder="Your Name" required />
-          <input type="text" class="input" id="cFrom" placeholder="Your Email or WhatsApp" required />
-          <textarea class="textarea" id="cMsg" placeholder="What should we automate, design, or build?" required></textarea>
-          <button type="submit" class="btn btn-accent" style="width:100%;">Send Inquiry &rarr;</button>
+        <form class="form" id="hireForm">
+          <div class="field-row">
+            <input type="text" class="input" id="hName" placeholder="Your Name / Recruiter Name" required />
+            <input type="text" class="input" id="hCompany" placeholder="Company / Organization" required />
+          </div>
+          <div class="field-row">
+            <input type="email" class="input" id="hEmail" placeholder="Work Email" required />
+            <select class="select" id="hRole">
+              <option value="Full-Time / Internship Role">Full-Time / Internship Role</option>
+              <option value="Contract / Freelance Project">Contract / Freelance Project</option>
+              <option value="n8n Automation Audit">n8n Automation Consulting</option>
+              <option value="Web Design & Development">Web Design &amp; Development</option>
+            </select>
+          </div>
+          <textarea class="textarea" id="hMsg" placeholder="Share role details, interview link, or project scope..." required></textarea>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Send Hiring Inquiry &rarr;</button>
         </form>
       </div>
     </section>
@@ -970,503 +991,192 @@
   </main>
 
   <footer>
-    <strong>ANSH DHAMELIYA</strong> • n8n Automation • Web Design &amp; Development • Copywriting • Graphics Design
+    Ansh Dhameliya • n8n Workflow Automation, Web Development, UI Design, Copywriting &amp; Graphics Design
   </footer>
 
-  <div class="toast" id="toast">Copied!</div>
+  <!-- CASE STUDY MODAL -->
+  <div class="modal-bg" id="caseModal" role="dialog" aria-modal="true" aria-labelledby="cmTitle">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+        <span class="comp-tag" id="cmTag">Case Study</span>
+        <button type="button" class="btn btn-outline btn-sm" id="cmClose">&times; Close</button>
+      </div>
+      <h3 id="cmTitle" style="font-size:21px; font-weight:700;"></h3>
+      <div class="modal-section"><strong>Problem Statement</strong><span id="cmProblem"></span></div>
+      <div class="modal-section"><strong>Architecture &amp; Stack</strong><span id="cmArch"></span></div>
+      <div class="modal-section" style="border-color: rgba(16, 185, 129, 0.35);">
+        <strong style="color:#6EE7B7;">Measured Outcome</strong><span id="cmOutcome"></span>
+      </div>
+      <a href="#hire" class="btn btn-primary" id="cmHireBtn" style="align-self:flex-start;">Discuss This Architecture</a>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Email copied to clipboard</div>
 
   <script>
     (function () {
       'use strict';
 
-      // ==========================================
-      // 1. SYNTH WEB AUDIO SFX (ZERO EXTERNAL FILES)
-      // ==========================================
-      let soundEnabled = true;
-      let audioCtx = null;
-
-      function playTone(freq, dur = 0.07, type = 'sine', vol = 0.08) {
-        if (!soundEnabled) return;
-        try {
-          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-          if (audioCtx.state === 'suspended') audioCtx.resume();
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = type;
-          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-          gain.gain.setValueAtTime(vol, audioCtx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start();
-          osc.stop(audioCtx.currentTime + dur);
-        } catch (e) {}
-      }
-
-      const soundToggle = document.getElementById('soundToggle');
-      soundToggle.addEventListener('click', () => {
-        soundEnabled = !soundEnabled;
-        soundToggle.textContent = soundEnabled ? 'SFX: ON' : 'SFX: OFF';
-        soundToggle.classList.toggle('on', soundEnabled);
-        if (soundEnabled) playTone(520, 0.08, 'triangle');
+      // Mobile Navigation Drawer
+      const menuToggle = document.getElementById('menuToggle');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      menuToggle.addEventListener('click', () => mobileDrawer.classList.toggle('open'));
+      mobileDrawer.querySelectorAll('a, button').forEach(el => {
+        el.addEventListener('click', () => mobileDrawer.classList.remove('open'));
       });
 
-      // Mobile Menu
-      const menuBtn = document.getElementById('menuBtn');
-      const mobileMenu = document.getElementById('mobileMenu');
-      menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('open'));
-      mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+      // Print / Save PDF
+      document.getElementById('btnPrintPdf').addEventListener('click', () => window.print());
+      document.getElementById('btnPrintPdfMobile').addEventListener('click', () => window.print());
 
-      // ==========================================
-      // 2. LIVE THEME ENGINE
-      // ==========================================
-      const THEMES = {
-        cobalt: { accent: '#3B82F6', accent2: '#8B5CF6', ink: '#FFFFFF', glow: 'rgba(59, 130, 246, 0.35)' },
-        lime: { accent: '#A3E635', accent2: '#22C55E', ink: '#050507', glow: 'rgba(163, 230, 53, 0.3)' },
-        crimson: { accent: '#EF4444', accent2: '#F97316', ink: '#FFFFFF', glow: 'rgba(239, 68, 68, 0.35)' },
-        violet: { accent: '#8B5CF6', accent2: '#EC4899', ink: '#FFFFFF', glow: 'rgba(139, 92, 246, 0.35)' }
-      };
-
-      let currentAccentColor = THEMES.cobalt.accent;
-
-      function applyTheme(key) {
-        const t = THEMES[key] || THEMES.cobalt;
-        currentAccentColor = t.accent;
-        const root = document.documentElement.style;
-        root.setProperty('--accent', t.accent);
-        root.setProperty('--accent-2', t.accent2);
-        root.setProperty('--accent-ink', t.ink);
-        root.setProperty('--accent-glow', t.glow);
-        document.querySelectorAll('.swatch').forEach(s => s.classList.toggle('active', s.dataset.theme === key));
-        localStorage.setItem('ansh_theme_v4', key);
-      }
-
-      document.querySelectorAll('.swatch').forEach(s => {
-        s.addEventListener('click', () => {
-          applyTheme(s.dataset.theme);
-          playTone(640, 0.06, 'sine');
-        });
-      });
-
-      applyTheme(localStorage.getItem('ansh_theme_v4') || 'cobalt');
-
-      // ==========================================
-      // 3. INTERACTIVE PARTICLE BACKGROUND
-      // ==========================================
-      const bgCanvas = document.getElementById('bgCanvas');
-      const bgCtx = bgCanvas.getContext('2d');
-      let particles = [];
-      let pointer = { x: -999, y: -999 };
-
-      function resizeBg() {
-        bgCanvas.width = window.innerWidth;
-        bgCanvas.height = window.innerHeight;
-        const count = window.innerWidth < 680 ? 28 : 52;
-        particles = Array.from({ length: count }, () => ({
-          x: Math.random() * bgCanvas.width,
-          y: Math.random() * bgCanvas.height,
-          vx: (Math.random() - 0.5) * 0.45,
-          vy: (Math.random() - 0.5) * 0.45,
-          r: Math.random() * 1.8 + 1
-        }));
-      }
-      resizeBg();
-      window.addEventListener('resize', resizeBg);
-
-      window.addEventListener('mousemove', e => { pointer.x = e.clientX; pointer.y = e.clientY; }, { passive: true });
-      window.addEventListener('touchmove', e => {
-        if (e.touches[0]) { pointer.x = e.touches[0].clientX; pointer.y = e.touches[0].clientY; }
-      }, { passive: true });
-
-      function drawBg() {
-        bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
-        for (let i = 0; i < particles.length; i++) {
-          const p = particles[i];
-          p.x += p.vx;
-          p.y += p.vy;
-          if (p.x < 0 || p.x > bgCanvas.width) p.vx *= -1;
-          if (p.y < 0 || p.y > bgCanvas.height) p.vy *= -1;
-
-          bgCtx.fillStyle = currentAccentColor;
-          bgCtx.beginPath();
-          bgCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          bgCtx.fill();
-
-          const dxP = p.x - pointer.x;
-          const dyP = p.y - pointer.y;
-          const distP = Math.hypot(dxP, dyP);
-          if (distP < 150) {
-            bgCtx.strokeStyle = currentAccentColor;
-            bgCtx.globalAlpha = (1 - distP / 150) * 0.45;
-            bgCtx.beginPath();
-            bgCtx.moveTo(p.x, p.y);
-            bgCtx.lineTo(pointer.x, pointer.y);
-            bgCtx.stroke();
-            bgCtx.globalAlpha = 1;
-          }
+      // Case Studies Data (STAR Format)
+      const CASES = [
+        {
+          id: 'c1',
+          category: 'Automation',
+          label: 'n8n Automation',
+          stack: 'n8n • Webhooks • OpenAI • Notion',
+          title: 'Automated Inbound Lead Qualification & Routing Engine',
+          problem: 'Inbound prospects waited 4–8 hours for manual sorting, causing high drop-off and inconsistent CRM records.',
+          arch: 'Built an event-driven n8n pipeline: Webhook ingestion → JSON validation → LLM intent & urgency scoring → Conditional CRM sync (Notion & Google Sheets) → Instant personalized email + team alert.',
+          outcome: 'Reduced lead response latency from hours to <12 seconds with 100% structured CRM logging.'
+        },
+        {
+          id: 'c2',
+          category: 'Engineering',
+          label: 'Web & UI Engineering',
+          stack: 'HTML5 • CSS Grid • JavaScript',
+          title: 'Zero-Dependency Responsive Web Application Suite',
+          problem: 'Teams needed fast, distraction-free web interfaces that perform reliably across low-end mobile devices and desktop monitors without heavy framework overhead.',
+          arch: 'Engineered modular semantic HTML, fluid CSS Grid layouts, accessible form controls, and client-side state persistence with clean JSON import/export portability.',
+          outcome: 'Sub-second load times, zero layout shift across 360px–1920px screens, and 100% offline state reliability.'
+        },
+        {
+          id: 'c3',
+          category: 'Growth',
+          label: 'Copywriting & Design',
+          stack: 'UX Copy • UI Hierarchy • Brand Assets',
+          title: 'Conversion Landing Page & Visual Identity Overhaul',
+          problem: 'Generic product messaging and cluttered page structure failed to explain core value within the first 5 seconds of a visitor session.',
+          arch: 'Restructured hero hierarchy, rewrote headline and benefit blocks using problem-solution framing, and designed matching high-contrast brand graphics.',
+          outcome: 'Clearer above-the-fold positioning, unified visual language, and streamlined path to inquiry.'
+        },
+        {
+          id: 'c4',
+          category: 'Automation',
+          label: 'n8n Operations',
+          stack: 'n8n • RSS/HTTP • APIs • Slack/Telegram',
+          title: 'Automated Content Monitoring & Editorial Pipeline',
+          problem: 'Marketing teams spent 6+ hours weekly tracking industry updates, summarizing briefs, and formatting social drafts manually.',
+          arch: 'Configured scheduled n8n Cron triggers polling RSS/API feeds, extracting key takeaways via AI summarization nodes, and pushing formatted review cards directly into Notion.',
+          outcome: 'Saved ~6 hours per week of manual research and standardized editorial formatting.'
         }
-        requestAnimationFrame(drawBg);
-      }
-      drawBg();
-
-      // ==========================================
-      // 4. PLAYABLE ARCADE BRICK-BREAKER GAME
-      // ==========================================
-      const canvas = document.getElementById('arcadeCanvas');
-      const ctx = canvas.getContext('2d');
-      const overlay = document.getElementById('gameOverlay');
-      const overlayTitle = document.getElementById('overlayTitle');
-      const overlayDesc = document.getElementById('overlayDesc');
-      const startBtn = document.getElementById('startGameBtn');
-      const restartBtn = document.getElementById('restartGameBtn');
-
-      const BEST_KEY = 'ansh_arcade_best_v1';
-      let bestScore = Number(localStorage.getItem(BEST_KEY) || 0);
-      document.getElementById('gBest').textContent = bestScore;
-
-      const W = 760, H = 420;
-      const SKILL_MAP = [
-        { key: 'n8n', label: 'n8n', color: '#F43F5E' },
-        { key: 'Design', label: 'UI/UX', color: '#3B82F6' },
-        { key: 'Dev', label: 'CODE', color: '#10B981' },
-        { key: 'Copy', label: 'COPY', color: '#F59E0B' },
-        { key: 'Graphics', label: 'GFX', color: '#A78BFA' }
       ];
 
-      let gameRunning = false;
-      let score = 0;
-      let lives = 3;
-      let paddle = { w: 124, h: 14, x: (W - 124) / 2, y: H - 28, speed: 9 };
-      let ball = { x: W / 2, y: H - 50, r: 8, vx: 4.5, vy: -4.5 };
-      let bricks = [];
-      let sparks = [];
-      let keys = { left: false, right: false };
+      let activeFilter = 'All';
+      const casesGrid = document.getElementById('casesGrid');
 
-      function buildBricks() {
-        bricks = [];
-        const rows = 3, cols = 5;
-        const pad = 12, offsetTop = 44, offsetLeft = 28;
-        const bw = (W - offsetLeft * 2 - pad * (cols - 1)) / cols;
-        const bh = 30;
-        for (let r = 0; r < rows; r++) {
-          for (let c = 0; c < cols; c++) {
-            const sk = SKILL_MAP[c];
-            bricks.push({
-              x: offsetLeft + c * (bw + pad),
-              y: offsetTop + r * (bh + pad),
-              w: bw,
-              h: bh,
-              alive: true,
-              skill: sk.key,
-              label: sk.label,
-              color: sk.color
-            });
-          }
-        }
+      function renderCases() {
+        const list = activeFilter === 'All' ? CASES : CASES.filter(c => c.category === activeFilter);
+        casesGrid.innerHTML = list.map(c => `
+          <article class="case-card" data-case="${c.id}">
+            <div>
+              <div class="case-meta">
+                <span>${c.label}</span>
+                <span>${c.stack}</span>
+              </div>
+              <h3>${c.title}</h3>
+              <p>${c.problem}</p>
+            </div>
+            <div>
+              <div class="case-impact"><strong>Impact:</strong> ${c.outcome}</div>
+              <div class="case-foot" style="margin-top:12px;">
+                <span>View technical breakdown</span>
+                <span>&rarr;</span>
+              </div>
+            </div>
+          </article>
+        `).join('');
       }
+      renderCases();
 
-      function resetBall() {
-        ball.x = paddle.x + paddle.w / 2;
-        ball.y = paddle.y - 14;
-        ball.vx = (Math.random() > 0.5 ? 1 : -1) * 4.6;
-        ball.vy = -4.8;
-      }
-
-      function resetGame() {
-        score = 0;
-        lives = 3;
-        paddle.x = (W - paddle.w) / 2;
-        sparks = [];
-        buildBricks();
-        resetBall();
-        document.getElementById('gScore').textContent = '0';
-        document.getElementById('gLives').textContent = '3';
-        document.querySelectorAll('.skill-unlock').forEach(el => el.classList.remove('got'));
-      }
-
-      function spawnSparks(x, y, color) {
-        for (let i = 0; i < 12; i++) {
-          sparks.push({
-            x, y,
-            vx: (Math.random() - 0.5) * 6,
-            vy: (Math.random() - 0.5) * 6,
-            life: 24,
-            color
-          });
-        }
-      }
-
-      function updateUnlockedBadges() {
-        SKILL_MAP.forEach(sk => {
-          const allBroken = bricks.filter(b => b.skill === sk.key).every(b => !b.alive);
-          const badge = document.querySelector(`.skill-unlock[data-skill="${sk.key}"]`);
-          if (badge && allBroken) badge.classList.add('got');
-        });
-      }
-
-      function stepGame() {
-        if (!gameRunning) return;
-
-        if (keys.left) paddle.x -= paddle.speed;
-        if (keys.right) paddle.x += paddle.speed;
-        paddle.x = Math.max(8, Math.min(W - paddle.w - 8, paddle.x));
-
-        ball.x += ball.vx;
-        ball.y += ball.vy;
-
-        // Walls
-        if (ball.x - ball.r < 0 || ball.x + ball.r > W) {
-          ball.vx *= -1;
-          ball.x = Math.max(ball.r, Math.min(W - ball.r, ball.x));
-          playTone(300, 0.04);
-        }
-        if (ball.y - ball.r < 0) {
-          ball.vy *= -1;
-          ball.y = ball.r;
-          playTone(320, 0.04);
-        }
-
-        // Paddle collision
-        if (
-          ball.vy > 0 &&
-          ball.y + ball.r >= paddle.y &&
-          ball.y - ball.r <= paddle.y + paddle.h &&
-          ball.x >= paddle.x &&
-          ball.x <= paddle.x + paddle.w
-        ) {
-          const hitPos = (ball.x - (paddle.x + paddle.w / 2)) / (paddle.w / 2);
-          ball.vx = hitPos * 6.2;
-          ball.vy = -Math.abs(ball.vy);
-          playTone(460, 0.06, 'triangle');
-        }
-
-        // Brick collisions
-        for (const b of bricks) {
-          if (!b.alive) continue;
-          if (
-            ball.x + ball.r > b.x &&
-            ball.x - ball.r < b.x + b.w &&
-            ball.y + ball.r > b.y &&
-            ball.y - ball.r < b.y + b.h
-          ) {
-            b.alive = false;
-            ball.vy *= -1;
-            score += 100;
-            document.getElementById('gScore').textContent = score;
-            if (score > bestScore) {
-              bestScore = score;
-              localStorage.setItem(BEST_KEY, String(bestScore));
-              document.getElementById('gBest').textContent = bestScore;
-            }
-            spawnSparks(b.x + b.w / 2, b.y + b.h / 2, b.color);
-            updateUnlockedBadges();
-            playTone(680, 0.08, 'sine');
-            break;
-          }
-        }
-
-        // Bottom miss
-        if (ball.y - ball.r > H) {
-          lives--;
-          document.getElementById('gLives').textContent = lives;
-          playTone(160, 0.18, 'sawtooth');
-          if (lives <= 0) {
-            gameRunning = false;
-            overlayTitle.textContent = 'Game Over!';
-            overlayDesc.textContent = `Final Score: ${score}. Ready for another round?`;
-            startBtn.textContent = '▶ Play Again';
-            overlay.classList.remove('hidden');
-          } else {
-            resetBall();
-          }
-        }
-
-        // Win check
-        if (bricks.every(b => !b.alive)) {
-          gameRunning = false;
-          playTone(880, 0.2, 'triangle');
-          overlayTitle.textContent = 'All 5 Skills Unlocked!';
-          overlayDesc.textContent = `Perfect run! Score: ${score}. Now let's build your real project.`;
-          startBtn.textContent = '▶ Play Again';
-          overlay.classList.remove('hidden');
-        }
-
-        // Draw frame
-        ctx.clearRect(0, 0, W, H);
-
-        // Bricks
-        for (const b of bricks) {
-          if (!b.alive) continue;
-          ctx.fillStyle = b.color;
-          ctx.beginPath();
-          ctx.roundRect(b.x, b.y, b.w, b.h, 8);
-          ctx.fill();
-
-          ctx.fillStyle = '#FFFFFF';
-          ctx.font = '700 12px "JetBrains Mono", monospace';
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText(b.label, b.x + b.w / 2, b.y + b.h / 2);
-        }
-
-        // Paddle
-        ctx.fillStyle = currentAccentColor;
-        ctx.beginPath();
-        ctx.roundRect(paddle.x, paddle.y, paddle.w, paddle.h, 8);
-        ctx.fill();
-
-        // Ball
-        ctx.fillStyle = '#FFFFFF';
-        ctx.beginPath();
-        ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Sparks
-        for (let i = sparks.length - 1; i >= 0; i--) {
-          const s = sparks[i];
-          s.x += s.vx;
-          s.y += s.vy;
-          s.life--;
-          ctx.fillStyle = s.color;
-          ctx.globalAlpha = s.life / 24;
-          ctx.fillRect(s.x, s.y, 4, 4);
-          ctx.globalAlpha = 1;
-          if (s.life <= 0) sparks.splice(i, 1);
-        }
-
-        if (gameRunning) requestAnimationFrame(stepGame);
-      }
-
-      // Draw initial static preview frame
-      buildBricks();
-      ctx.fillStyle = currentAccentColor;
-      ctx.beginPath();
-      ctx.roundRect(paddle.x, paddle.y, paddle.w, paddle.h, 8);
-      ctx.fill();
-
-      function movePaddleClientX(clientX) {
-        const rect = canvas.getBoundingClientRect();
-        const scaleX = W / rect.width;
-        const x = (clientX - rect.left) * scaleX;
-        paddle.x = Math.max(8, Math.min(W - paddle.w - 8, x - paddle.w / 2));
-      }
-
-      canvas.addEventListener('mousemove', e => { if (gameRunning) movePaddleClientX(e.clientX); });
-      canvas.addEventListener('touchmove', e => {
-        if (gameRunning && e.touches[0]) {
-          e.preventDefault();
-          movePaddleClientX(e.touches[0].clientX);
-        }
-      }, { passive: false });
-
-      window.addEventListener('keydown', e => {
-        if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') keys.left = true;
-        if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keys.right = true;
-      });
-      window.addEventListener('keyup', e => {
-        if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') keys.left = false;
-        if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keys.right = false;
-      });
-
-      // Mobile tap buttons
-      const padLeft = document.getElementById('padLeft');
-      const padRight = document.getElementById('padRight');
-      ['touchstart', 'mousedown'].forEach(ev => {
-        padLeft.addEventListener(ev, (e) => { e.preventDefault(); keys.left = true; });
-        padRight.addEventListener(ev, (e) => { e.preventDefault(); keys.right = true; });
-      });
-      ['touchend', 'mouseup', 'mouseleave'].forEach(ev => {
-        padLeft.addEventListener(ev, () => keys.left = false);
-        padRight.addEventListener(ev, () => keys.right = false);
-      });
-
-      function launchGame() {
-        resetGame();
-        overlay.classList.add('hidden');
-        gameRunning = true;
-        playTone(540, 0.1, 'triangle');
-        requestAnimationFrame(stepGame);
-      }
-
-      startBtn.addEventListener('click', launchGame);
-      restartBtn.addEventListener('click', launchGame);
-
-      // ==========================================
-      // 5. WORKING N8N PIPELINE CONFIGURATOR
-      // ==========================================
-      const activeNodes = new Set(['webhook', 'ai', 'crm', 'alert']);
-      const n8nConsole = document.getElementById('n8nConsole');
-
-      document.getElementById('nodeToggles').addEventListener('click', e => {
-        const btn = e.target.closest('.node-toggle');
+      document.getElementById('caseFilters').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-filter]');
         if (!btn) return;
-        const key = btn.dataset.node;
-        if (activeNodes.has(key)) {
-          activeNodes.delete(key);
-          btn.classList.remove('active');
-          btn.querySelector('span:last-child').textContent = 'OFF';
-        } else {
-          activeNodes.add(key);
-          btn.classList.add('active');
-          btn.querySelector('span:last-child').textContent = 'ON';
-        }
-        playTone(480, 0.04);
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderCases();
       });
 
-      document.getElementById('runN8nBtn').addEventListener('click', () => {
-        playTone(620, 0.08, 'triangle');
-        const list = Array.from(activeNodes);
-        if (!list.length) {
-          n8nConsole.innerHTML = `<span style="color:#F87171;">[ERROR] Turn ON at least one n8n node above before executing.</span>`;
-          return;
-        }
-        n8nConsole.innerHTML = `<div style="color:var(--accent);">[EXEC] Running ${list.length} active node(s)...</div>`;
-        const payload = {
-          status: '200 OK',
-          execution_ms: 140 + list.length * 165,
-          pipeline: list,
-          lead: { name: 'Rohan', intent: activeNodes.has('ai') ? 'HIGH (0.94)' : 'RAW' },
-          crm_synced: activeNodes.has('crm'),
-          dispatched: activeNodes.has('alert')
-        };
-        setTimeout(() => {
-          n8nConsole.innerHTML += `<pre style="margin-top:6px; white-space:pre-wrap;">${JSON.stringify(payload, null, 2)}</pre>`;
-          playTone(760, 0.08, 'sine');
-        }, 350);
+      // Modal
+      const modal = document.getElementById('caseModal');
+      casesGrid.addEventListener('click', (e) => {
+        const card = e.target.closest('[data-case]');
+        if (!card) return;
+        const item = CASES.find(c => c.id === card.dataset.case);
+        if (!item) return;
+
+        document.getElementById('cmTag').textContent = `${item.label} • ${item.stack}`;
+        document.getElementById('cmTitle').textContent = item.title;
+        document.getElementById('cmProblem').textContent = item.problem;
+        document.getElementById('cmArch').textContent = item.arch;
+        document.getElementById('cmOutcome').textContent = item.outcome;
+        modal.classList.add('open');
       });
 
-      // ==========================================
-      // 6. WORKING COPY HOOK GENERATOR
-      // ==========================================
-      const HOOKS = {
-        SaaS: [
-          { h: 'Turn Complex Workflows Into 1-Click Autopilot.', s: 'Save 12+ hours a week with automated syncs, clean dashboards, and zero manual spreadsheets.' },
-          { h: 'Ship Faster Without Adding Headcount.', s: 'Connect your forms, AI triage, and billing in minutes—built for lean product teams.' }
-        ],
-        Agency: [
-          { h: 'We Build Client Pipelines That Book Calls While You Sleep.', s: 'High-converting landing pages paired with instant n8n lead qualification.' },
-          { h: 'Stop Losing Warm Leads to Slow Follow-Ups.', s: 'Respond in under 10 seconds with custom design, sharp copy, and automated routing.' }
-        ],
-        Creator: [
-          { h: 'Turn Views Into Loyal Buyers—Automatically.', s: 'Bold thumbnails, magnetic copy, and automated DM/email funnels working 24/7.' },
-          { h: 'Your Content Deserves Better Packaging.', s: 'High-CTR visuals + conversion landing pages tailored for modern creators.' }
-        ],
-        Ecom: [
-          { h: 'Scroll-Stopping Visuals Built to Multiply Checkout Rate.', s: 'Clean storefront UI, objection-busting copy, and automated order alerts.' },
-          { h: 'Make First-Time Visitors Buy With Confidence.', s: 'High-contrast product storytelling + instant post-purchase automation.' }
-        ]
-      };
+      document.getElementById('cmClose').addEventListener('click', () => modal.classList.remove('open'));
+      document.getElementById('cmHireBtn').addEventListener('click', () => modal.classList.remove('open'));
+      modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
 
-      let curNiche = 'SaaS';
-      let hookIdx = 0;
-
-      function renderHook() {
-        const arr = HOOKS[curNiche];
-        const item = arr[hookIdx % arr.length];
-        document.getElementById('copyNicheTag').textContent = `NICHE // ${curNiche.toUpperCase()}`;
-        document.getElementById('copyHeadline').textContent = `"${item.h}"`;
-        document.getElementById('copySub').textContent = item.s;
+      // Copy Email
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.style.display = 'block';
+        setTimeout(() => { t.style.display = 'none'; }, 2200);
       }
-      renderHook();
 
-      document.getElementById
+      async function copyEmail() {
+        try { await navigator.clipboard.writeText('anshdhameliya44@gmail.com'); } catch (e) {}
+        showToast('Copied: anshdhameliya44@gmail.com');
+      }
+
+      document.getElementById('btnCopyEmailHero').addEventListener('click', copyEmail);
+      document.getElementById('btnCopyMail').addEventListener('click', copyEmail);
+
+      // Persist Hiring Form Draft
+      const DRAFT_KEY = 'ansh_hire_form_draft_v1';
+      const fields = ['hName', 'hCompany', 'hEmail', 'hRole', 'hMsg'];
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(DRAFT_KEY) || '{}');
+        fields.forEach(id => { if (saved[id]) document.getElementById(id).value = saved[id]; });
+      } catch (e) {}
+
+      fields.forEach(id => {
+        document.getElementById(id).addEventListener('input', () => {
+          const data = {};
+          fields.forEach(k => { data[k] = document.getElementById(k).value; });
+          localStorage.setItem(DRAFT_KEY, JSON.stringify(data));
+        });
+      });
+
+      document.getElementById('hireForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('hName').value.trim();
+        const company = document.getElementById('hCompany').value.trim();
+        const email = document.getElementById('hEmail').value.trim();
+        const role = document.getElementById('hRole').value;
+        const msg = document.getElementById('hMsg').value.trim();
+
+        const subject = encodeURIComponent(`[Hiring Inquiry] ${company} — ${role}`);
+        const body = encodeURIComponent(
+          `Name: ${name}\nCompany: ${company}\nReply Email: ${email}\nEngagement Type: ${role}\n\nDetails:\n${msg}`
+        );
+        window.location.href = `mailto:anshdhameliya44@gmail.com?subject=${subject}&body=${body}`;
+      });
+    })();
+  </script>
+</body>
+</html>
